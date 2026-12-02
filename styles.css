@@ -62,3 +62,9 @@
 .snowflake{animation:falling-snow var(--snow-duration) linear var(--snow-delay) infinite;color:rgba(255,255,255,.88);font-size:var(--snow-size);left:var(--snow-left);line-height:1;position:absolute;text-shadow:0 0 6px rgba(255,255,255,.75);top:-15px;will-change:transform}
 @keyframes falling-snow{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0deg)}12%{opacity:.9}50%{transform:translate3d(var(--snow-drift),50vh,0) rotate(180deg)}88%{opacity:.8}100%{opacity:0;transform:translate3d(calc(var(--snow-drift) * -1),110vh,0) rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.snowfall{display:none}}
+
+/* Keep the supporting line clear of the logo motto */
+.hero-art{display:flex;flex-direction:column}
+.hero-image-wrap{flex:1;height:auto}
+.hero-note{bottom:auto;margin:14px 0 0 auto;position:static;transform:none;text-align:right}
+@media(max-width:800px){.hero-art{height:auto}.hero-image-wrap{flex:none;height:390px}.hero-note{margin-top:14px}}
