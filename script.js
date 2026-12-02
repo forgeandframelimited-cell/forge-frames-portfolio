@@ -13,6 +13,22 @@ if (toggle && nav) {
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
+const snowfall = document.querySelector('.snowfall');
+if (snowfall && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const flakeCount = window.innerWidth < 600 ? 22 : 38;
+  for (let index = 0; index < flakeCount; index += 1) {
+    const flake = document.createElement('span');
+    flake.className = 'snowflake';
+    flake.textContent = '•';
+    flake.style.setProperty('--snow-left', `${Math.random() * 100}%`);
+    flake.style.setProperty('--snow-size', `${Math.random() * 7 + 4}px`);
+    flake.style.setProperty('--snow-duration', `${Math.random() * 8 + 10}s`);
+    flake.style.setProperty('--snow-delay', `${Math.random() * -18}s`);
+    flake.style.setProperty('--snow-drift', `${Math.random() * 120 - 60}px`);
+    snowfall.appendChild(flake);
+  }
+}
+
 const inquiryForm = document.querySelector('#inquiry-form');
 const formStatus = document.querySelector('#form-status');
 if (inquiryForm) {

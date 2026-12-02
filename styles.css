@@ -56,3 +56,9 @@
 @keyframes festive-twinkle{0%,100%{opacity:.62;transform:scale(.86)}50%{opacity:1;transform:scale(1.18)}}
 @media(max-width:800px){.brand .logo-halo{padding:7px 10px}.brand .logo-halo img{height:47px;width:70px}.holiday-greeting{margin-bottom:25px}.holiday-greeting strong{font-size:clamp(20px,6vw,27px)}.hero-logo-halo{padding:13px 19px}}
 @media(prefers-reduced-motion:reduce){.logo-lights i{animation:none}.reveal{animation:none}}
+
+/* Gentle falling snow overlay */
+.snowfall{inset:0;overflow:hidden;pointer-events:none;position:fixed;z-index:20}
+.snowflake{animation:falling-snow var(--snow-duration) linear var(--snow-delay) infinite;color:rgba(255,255,255,.88);font-size:var(--snow-size);left:var(--snow-left);line-height:1;position:absolute;text-shadow:0 0 6px rgba(255,255,255,.75);top:-15px;will-change:transform}
+@keyframes falling-snow{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0deg)}12%{opacity:.9}50%{transform:translate3d(var(--snow-drift),50vh,0) rotate(180deg)}88%{opacity:.8}100%{opacity:0;transform:translate3d(calc(var(--snow-drift) * -1),110vh,0) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
